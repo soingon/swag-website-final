@@ -1,0 +1,15 @@
+{
+  "banner": {
+    "image": "swaglogo.jpg",
+    "text": "Official site \u2014 free shipping on first order",
+    "height_vh": 40,
+    "enable3D": true,
+    "type": "image",
+    "video": "",
+    "headline": "swag. Studio \u2014 Designed to delight",
+    "subheadline": "A family of thoughtfully built electronics \u2014 minimal, powerful, friendly.",
+    "cta_text": "Shop Products",
+    "cta_link": "#products"
+  },
+  "theme": "light"
+}

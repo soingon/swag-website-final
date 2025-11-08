@@ -1,0 +1,68 @@
+/* Themed styles with CSS variables */
+:root{
+  --bg: #fde6cf;
+  --panel: #ffffff;
+  --text: #0b0b0b;
+  --muted: rgba(11,11,11,0.6);
+  --glass: rgba(255,255,255,0.7);
+  --accent: #111;
+  --banner-overlay: rgba(0,0,0,0.25);
+}
+body.dark{
+  --bg: #0b0b0f;
+  --panel: #0f1113;
+  --text: #e6e6e6;
+  --muted: rgba(230,230,230,0.6);
+  --glass: rgba(255,255,255,0.03);
+  --accent: #fff;
+  --banner-overlay: rgba(0,0,0,0.45);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,Roboto,Arial;background:linear-gradient(180deg,var(--bg),#fff);color:var(--text);-webkit-font-smoothing:antialiased}
+
+/* banner */
+.top-banner{background-size:cover;background-position:center;position:relative;display:flex;align-items:center;justify-content:center;color:var(--text);overflow:hidden}
+.banner-overlay{position:absolute;inset:0;background:linear-gradient(180deg,var(--banner-overlay), rgba(0,0,0,0.03));mix-blend-mode:multiply}
+.banner-inner{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:12px;z-index:6}
+.banner-logo{width:46px;height:46px;border-radius:8px;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+.banner-text{font-weight:600;color:var(--muted);background:var(--glass);padding:8px 12px;border-radius:10px}
+
+/* banner content center */
+.banner-content{position:relative;z-index:6;text-align:center;color:var(--text);padding:20px 12px;max-width:900px}
+.banner-content h1{font-size:44px;margin:0 0 10px;animation:fadeup .7s ease both}
+.banner-content p{color:var(--muted);margin:0 0 18px}
+
+/* cta */
+.banner-ctas{display:flex;gap:12px;justify-content:center}
+.btn{padding:12px 16px;border-radius:12px;font-weight:700;border:none;cursor:pointer}
+.btn-primary{background:var(--accent);color:white}
+.btn-ghost{background:transparent;border:1px solid rgba(11,11,11,0.08);color:var(--text)}
+
+/* topbar & theme toggle */
+.topbar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.2));backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,0.04);z-index:50}
+body.dark .topbar{background:linear-gradient(180deg, rgba(20,20,20,0.6), rgba(20,20,20,0.2));border-bottom:1px solid rgba(255,255,255,0.04)}
+.theme-toggle{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:var(--panel);box-shadow:0 6px 18px rgba(0,0,0,0.06);cursor:pointer}
+
+/* hero & rest */
+.hero{display:flex;align-items:center;gap:40px;padding:60px 8% 80px;max-width:1400px;margin:0 auto}
+.kicker{font-weight:600;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-size:13px;margin-bottom:12px}
+.hero h1{font-size:40px;line-height:1.02;margin:0 0 12px;font-weight:800;letter-spacing:-1px;animation:fadeup .7s ease .15s both}
+.hero p{font-size:16px;color:var(--muted);margin:0 0 18px}
+
+/* product cards */
+.section{padding:56px 8%;max-width:1200px;margin:0 auto}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.card{background:linear-gradient(180deg,var(--panel), rgba(255,255,255,0.92));border-radius:16px;padding:18px;box-shadow:0 18px 40px rgba(11,11,11,0.06);min-height:240px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .35s, box-shadow .35s}
+body.dark .card{background:linear-gradient(180deg,var(--panel), rgba(255,255,255,0.02));box-shadow:0 18px 40px rgba(0,0,0,0.6)}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 80px rgba(11,11,11,0.12)}
+.card img{max-height:120px;object-fit:contain;margin:auto}
+.card h3{margin:12px 0 6px;font-size:18px}
+.card p{color:var(--muted);margin:0}
+
+/* about */
+.about-card{padding:28px;border-radius:18px;background:linear-gradient(180deg,var(--panel),rgba(255,255,255,0.85));backdrop-filter:blur(6px);box-shadow:0 18px 40px rgba(11,11,11,0.05)}
+body.dark .about-card{background:linear-gradient(180deg,var(--panel), rgba(255,255,255,0.02));}
+
+@keyframes fadeup{ from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+@media(max-width:900px){ .hero{flex-direction:column;padding:40px 6%} .hero h1{font-size:28px} .banner-content h1{font-size:28px} }
